@@ -1,8 +1,6 @@
 node_modules/
 dist/
 .env
-*.gguf
-model/*.gguf
 __pycache__/
 *.pyc
 .DS_Store
