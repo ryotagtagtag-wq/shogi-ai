@@ -13,7 +13,7 @@ export default function App() {
   const [selected, setSelected] = useState<{ x: number; y: number } | null>(null);
   const [dropPiece, setDropPiece] = useState<{ t: string; c: string } | null>(null);
   const [statusText, setStatusText] = useState("先手の番");
-  const [engineUrl, setEngineUrl] = useState("http://localhost:8080");
+  const [engineUrl, setEngineUrl] = useState("http://localhost:5173");
   const [engineMsg, setEngineMsg] = useState("");
   const [thinking, setThinking] = useState(false);
 
