@@ -5,7 +5,7 @@ export interface EngineMove {
   source: "llm" | "fallback";
 }
 
-const DEFAULT_BASE_URL = "http://localhost:8080";
+const DEFAULT_BASE_URL = "http://localhost:5173";
 
 export class ShogiEngine {
   private baseUrl: string;
@@ -32,7 +32,7 @@ export class ShogiEngine {
 
   private async askLlm(prompt: string): Promise<string> {
     try {
-      const res = await fetch(`${this.baseUrl}/completion`, {
+      const res = await fetch(`${this.baseUrl}/api/completion`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

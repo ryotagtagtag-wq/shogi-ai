@@ -36,6 +36,21 @@ export function usiToSquare(s: string): { x: number; y: number } {
 }
 
 export function usiToMove(usi: string): Move | null {
+  const dropM = /^([KRBGSNLP])\*([1-9][a-i])$/.exec(usi);
+  if (dropM) {
+    const to = usiToSquare(dropM[2]);
+    const piece: Piece = { c: "b", t: dropM[1] as PType, p: false };
+    return {
+      fx: -1,
+      fy: -1,
+      tx: to.x,
+      ty: to.y,
+      promote: false,
+      drop: true,
+      piece,
+      usi,
+    };
+  }
   const m = /^([1-9][a-i])([1-9][a-i])(\+?)$/.exec(usi);
   if (!m) return null;
   const f = usiToSquare(m[1]);
@@ -49,6 +64,19 @@ export function usiToMove(usi: string): Move | null {
     drop: false,
     usi,
   };
+}
+
+export function usiLabel(usi: string): string {
+  const m = usi.match(/^([KRBGSNLP])\*([1-9][a-i])$/);
+  if (m) {
+    const name: Record<PType, string> = {
+      K: "玉", R: "飛", B: "角", G: "金", S: "銀", N: "桂", L: "香", P: "歩",
+    };
+    return `☗${m[2]}打(${name[m[1] as PType]})`;
+  }
+  const mm = /^([1-9][a-i])([1-9][a-i])(\+?)$/.exec(usi);
+  if (!mm) return usi;
+  return `${mm[1]}${mm[2]}${mm[3] ? "成" : ""}`;
 }
 
 export class Board {
@@ -101,6 +129,10 @@ export class Board {
       }
     }
     return null;
+  }
+
+  isGameOver(): boolean {
+    return this.legalMoves().length === 0;
   }
 
   isAttacked(tx: number, ty: number, by: Color): boolean {
