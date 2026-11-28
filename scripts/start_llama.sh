@@ -17,14 +17,17 @@ CTX="${LLAMA_CTX:-2048}"
 THREADS="${LLAMA_THREADS:-$(sysctl -n hw.ncpu 2>/dev/null || echo 4)}"
 
 if [ ! -f "$MODEL" ]; then
-  echo "モデルファイルが見つかりません: $MODEL" >&2
-  echo "学習・量子化後、model/ に GGUF モデルを配置してください。" >&2
-  exit 1
+  echo "警告: モデルファイルが見つかりません: $MODEL" >&2
+  echo "GUI は起動しますが、AI 推論は合法手からのランダムフォールバックになります。" >&2
+  echo "学習・量子化後、model/ に GGUF モデルを配置し、本スクリプトを再起動してください。" >&2
+  # モデル未配置時はプロセスを維持し、concurrently 側の Vite が停止しないよう待機
+  while true; do sleep 3600; done
 fi
 
 if ! command -v llama-server >/dev/null 2>&1; then
-  echo "llama-server が PATH に見つかりません。llama.cpp をビルドし PATH を通してください。" >&2
-  exit 1
+  echo "警告: llama-server が PATH に見つかりません。llama.cpp をビルドし PATH を通してください。" >&2
+  echo "GUI は起動しますが、AI 推論は合法手からのランダムフォールバックになります。" >&2
+  while true; do sleep 3600; done
 fi
 
 echo "Starting llama-server:"

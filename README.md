@@ -40,7 +40,24 @@ npm run dev
 
 `npm run dev` では Vite 開発サーバー (ポート 5173) と `scripts/start_llama.sh` (llama-server, ポート 8080) が同時に起動します。ブラウザで http://localhost:5173 を開いてください。
 
-エンジンURL は Vite の `/api` プロキシ経由で llama-server に転送されます。別途 llama-server を立ち上げなくても GUI は動作し、AI 応答は合法手からのランダムフォールバックになります。
+エンジンURL は Vite の `/api` プロキシ経由で llama-server に転送されます。モデル未配置時でも GUI は動作し、AI 応答は合法手からのランダムフォールバックになります。
+
+### 学習済みモデル (GGUF) の配置
+モデルファイルは Git LFS で管理します。学習・量子化後の `shogi-qwen-1.5b-q4_k_m.gguf` を `model/` に配置してください。
+
+```bash
+# Git LFS のインストール (初回のみ)
+brew install git-lfs
+git lfs install
+
+# リポジトリクローン後、LFS ファイルを取得
+git lfs pull
+
+# モデルを model/ に配置
+cp shogi-qwen-1.5b-q4_k_m.gguf model/
+```
+
+その後 `npm run dev` を再実行すれば llama-server がモデルを読み込み、LLM 推論が有効になります。
 
 ## 操作方法
 - 盤上の駒をクリック → 合法手マスが水色表示 → 移動先をクリックで指す
