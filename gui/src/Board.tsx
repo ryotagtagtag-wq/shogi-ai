@@ -1,22 +1,5 @@
 import { Board, squareToUsi, Piece } from "./shogi";
-
-const PIECE_CHAR: Record<string, string> = {
-  bK: "王", wK: "玉",
-  bR: "飛", wR: "飛",
-  bB: "角", wB: "角",
-  bG: "金", wG: "金",
-  bS: "銀", wS: "銀",
-  bN: "桂", wN: "桂",
-  bL: "香", wL: "香",
-  bP: "歩", wP: "歩",
-  "b+R": "竜", "w+R": "竜",
-  "b+B": "馬", "w+B": "馬",
-  "b+G": "金", "w+G": "金",
-  "b+S": "と", "w+S": "と",
-  "b+N": "と", "w+N": "と",
-  "b+L": "と", "w+L": "と",
-  "b+P": "と", "w+P": "と",
-};
+import PieceView from "./piece";
 
 function pieceKey(p: Piece | null): string {
   if (!p) return "";
@@ -30,10 +13,11 @@ interface Props {
   onSquare: (x: number, y: number) => void;
 }
 
-const SQUARE = 48;
+const SQUARE = 56;
 
 export default function BoardView({ board, selected, legal, onSquare }: Props) {
   const legalSet = new Set(legal.map((l) => `${l.tx},${l.ty}`));
+  const pieceSize = SQUARE * 0.78;
 
   return (
     <div>
@@ -55,7 +39,6 @@ export default function BoardView({ board, selected, legal, onSquare }: Props) {
               const isSelected = selected?.x === x && selected?.y === y;
               const isLegal = legalSet.has(`${x},${y}`);
               const isLight = (x + y) % 2 === 0;
-              const key = pieceKey(p);
               return (
                 <div
                   key={x}
@@ -69,15 +52,12 @@ export default function BoardView({ board, selected, legal, onSquare }: Props) {
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    color: p ? (p.c === "b" ? "#1a1a1a" : "#888") : "transparent",
-                    fontWeight: p ? (p.c === "b" ? 700 : 500) : 400,
-                    fontSize: 24,
                     cursor: "pointer",
                     userSelect: "none",
                   }}
-                  title={key ? `${key} ${squareToUsi(x, y)}` : squareToUsi(x, y)}
+                  title={p ? `${pieceKey(p)} ${squareToUsi(x, y)}` : squareToUsi(x, y)}
                 >
-                  {PIECE_CHAR[key] || ""}
+                  {p && <PieceView piece={p} size={pieceSize} selected={isSelected} legal={isLegal} />}
                 </div>
               );
             })}
