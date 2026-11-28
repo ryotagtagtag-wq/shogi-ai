@@ -34,7 +34,10 @@ shogi-ai/
 cd gui
 npm install
 
-# 2. GUI と llama-server を同時起動
+# 2. llama.cpp (llama-server) のインストール (初回のみ、macOS)
+brew install llama.cpp
+
+# 3. GUI と llama-server を同時起動
 npm run dev
 ```
 

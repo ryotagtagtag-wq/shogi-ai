@@ -15,32 +15,43 @@ PORT="${LLAMA_PORT:-8080}"
 HOST="${LLAMA_HOST:-127.0.0.1}"
 CTX="${LLAMA_CTX:-2048}"
 THREADS="${LLAMA_THREADS:-$(sysctl -n hw.ncpu 2>/dev/null || echo 4)}"
+PID_FILE="/tmp/shogi-ai-llama-server.pid"
+LOG_FILE="/tmp/shogi-ai-llama-server.log"
 
 if [ ! -f "$MODEL" ]; then
   echo "警告: モデルファイルが見つかりません: $MODEL" >&2
   echo "GUI は起動しますが、AI 推論は合法手からのランダムフォールバックになります。" >&2
-  echo "学習・量子化後、model/ に GGUF モデルを配置し、本スクリプトを再起動してください。" >&2
-  # モデル未配置時はプロセスを維持し、concurrently 側の Vite が停止しないよう待機
-  while true; do sleep 3600; done
+  exit 0
 fi
 
 if ! command -v llama-server >/dev/null 2>&1; then
-  echo "警告: llama-server が PATH に見つかりません。llama.cpp をビルドし PATH を通してください。" >&2
+  echo "警告: llama-server が PATH に見つかりません。llama.cpp をインストールしてください。" >&2
   echo "GUI は起動しますが、AI 推論は合法手からのランダムフォールバックになります。" >&2
-  while true; do sleep 3600; done
+  exit 0
 fi
 
-echo "Starting llama-server:"
-echo "  model : $MODEL"
-echo "  host  : $HOST"
-echo "  port  : $PORT"
-echo "  ctx   : $CTX"
-echo "  threads: $THREADS"
+# 既存の llama-server があれば停止
+if [ -f "$PID_FILE" ]; then
+  OLD_PID="$(cat "$PID_FILE")"
+  if kill -0 "$OLD_PID" 2>/dev/null; then
+    kill "$OLD_PID" 2>/dev/null || true
+    sleep 1
+  fi
+  rm -f "$PID_FILE"
+fi
 
-exec llama-server \
+# バックグラウンドで llama-server を起動し、PID を保存
+llama-server \
   --model "$MODEL" \
   --host "$HOST" \
   --port "$PORT" \
   --ctx-size "$CTX" \
   --threads "$THREADS" \
-  --verbose
+  --verbose > "$LOG_FILE" 2>&1 &
+
+echo $! > "$PID_FILE"
+echo "llama-server started (PID: $(cat "$PID_FILE"))"
+echo "  model : $MODEL"
+echo "  host  : $HOST"
+echo "  port  : $PORT"
+echo "  log   : $LOG_FILE"
