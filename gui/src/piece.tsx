@@ -36,10 +36,10 @@ export default function PieceView({ piece, size, selected, legal, onClick }: Pro
   const borderColor = promoted ? "#8d6e63" : isBlack ? "#5d4037" : "#5d4037";
 
   const cx = size / 2;
-  const top = size * 0.14;
-  const side = size * 0.22;
-  const bottom = size * 0.88;
-  const midY = size * 0.34;
+  const top = size * 0.16;
+  const side = size * 0.19;
+  const bottom = size * 0.84;
+  const midY = size * 0.36;
 
   return (
     <svg
@@ -68,11 +68,11 @@ export default function PieceView({ piece, size, selected, legal, onClick }: Pro
       />
       <text
         x={cx}
-        y={size * 0.62}
+        y={size * 0.58}
         textAnchor="middle"
         dominantBaseline="middle"
         fill={textColor}
-        fontSize={size * 0.52}
+        fontSize={size * 0.40}
         fontWeight={promoted ? "600" : "700"}
         fontFamily="serif, 'MS Minio', 'Hiragino Mincho ProN', serif"
       >
