@@ -86,6 +86,16 @@ cp shogi-qwen-1.5b-q4_k_m.gguf model/
 - USI プロトコルで局面送信→指し手受信が 1 往復完了する
 - GGUF モデルが llama-server で読み込み・推論できる
 
+## 画像素材ライセンス
+
+将棋駒の SVG 画像は以下の素材を使用しています。
+
+| 素材 | 作者 | ライセンス | 出典 |
+|------|------|------------|------|
+| 水無瀬 (minase) | LuffyKudo | CC BY-SA 4.0 | https://github.com/core-calmdust/aicoding/tree/main/shogi/pieces/minase (元: LuffyKudo/Shogi-Themes) |
+
+改変内容: ファイル名を `0FU.svg` 等にリネーム、Inkscape メタデータ削除。元ファイルは変更なしで使用。
+
 詳細は `PLAN.md` を参照。
 
 Co-authored-by: kai <kai@ryopc.org>
