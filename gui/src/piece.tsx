@@ -50,7 +50,7 @@ export default function PieceView({ piece, size, selected, legal, onClick }: Pro
     >
       <defs>
         <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
-          <feDropShadow dx="0" dy="1" stdDeviation="1" flood-opacity="0.35" />
+          <feDropShadow dx="0" dy="1" stdDeviation={1} floodOpacity={0.35} />
         </filter>
       </defs>
       <rect
